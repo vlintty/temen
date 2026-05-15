@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Bro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #050816, #0f172a, #111827);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    .floating {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .glow {
+      box-shadow: 0 0 20px rgba(59,130,246,0.5);
+    }
+
+    .typing {
+      overflow: hidden;
+      border-right: .15em solid #60a5fa;
+      white-space: nowrap;
+      animation: typing 4s steps(40, end), blink .75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink {
+      from, to { border-color: transparent }
+      50% { border-color: #60a5fa; }
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle {
+      0%,100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen relative">
+
+  <!-- Background Stars -->
+  <div id="stars"></div>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center px-6 relative z-10">
+    <div class="glass rounded-3xl p-10 max-w-3xl text-center floating">
+      <h1 class="text-5xl md:text-7xl font-black bg-gradient-to-r from-blue-400 to-cyan-200 text-transparent bg-clip-text mb-6">
+        FOR RAFI
+      </h1>
+
+      <p class="typing text-blue-200 text-lg md:text-2xl mx-auto w-fit mb-8">
+        Manusia yang hidup dari meme dan scroll TikTok.
+      </p>
+
+      <button onclick="showMessage()"
+        class="bg-blue-500 hover:bg-blue-400 transition-all duration-300 px-8 py-4 rounded-full text-lg font-bold glow hover:scale-105">
+        Click Me
+      </button>
+
+      <div id="secret" class="hidden mt-8 text-xl text-blue-100 animate-pulse">
+       Halooo just friends
+      </div>
+    </div>
+  </section>
+
+  <!-- Cards Section -->
+  <section class="py-16 px-6 relative z-10">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+
+      <div class="glass rounded-3xl p-8 hover:scale-105 transition duration-500">
+        <div class="text-5xl mb-4">🎧</div>
+        <h2 class="text-2xl font-bold mb-3 text-blue-300">Cool Vibes</h2>
+        <p class="text-gray-300">
+          Calm outside, chaotic playlist inside.
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-8 hover:scale-105 transition duration-500">
+        <div class="text-5xl mb-4">🌌</div>
+        <h2 class="text-2xl font-bold mb-3 text-blue-300">Mysterious Energy</h2>
+        <p class="text-gray-300">
+          Like midnight skies and deep conversations.
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-8 hover:scale-105 transition duration-500">
+        <div class="text-5xl mb-4">⚡</div>
+        <h2 class="text-2xl font-bold mb-3 text-blue-300">Main Character</h2>
+        <p class="text-gray-300">
+          Bro acts normal but secretly carries the whole aura. (pi boonk)
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Section -->
+  <section class="py-20 px-6 relative z-10">
+    <div class="max-w-4xl mx-auto glass rounded-3xl p-10 text-center">
+      <h2 class="text-4xl font-black text-blue-300 mb-6">
+        Random Mood Detector
+      </h2>
+
+      <p class="text-gray-300 mb-8">
+        Press the button and let the universe decide his vibe today.
+      </p>
+
+      <button onclick="randomMood()"
+        class="bg-gradient-to-r from-blue-500 to-cyan-500 px-8 py-4 rounded-full font-bold hover:scale-110 transition duration-300 glow">
+        Detect Mood
+      </button>
+
+      <div id="moodResult" class="mt-8 text-2xl font-bold text-cyan-200"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-8 text-gray-400 relative z-10">
+    Made specially for Muhammad Rafi Firdaus 
+  </footer>
+
+  <script>
+    function showMessage() {
+      const secret = document.getElementById('secret');
+      secret.classList.remove('hidden');
+    }
+
+    function randomMood() {
+      const moods = [
+        '📱 Lagi scroll tanpa tujuan',
+        '🍜 Mikirin makan padahal baru makan',
+        '😴 Tidur 8 jam masih ngantuk',
+        '🎮 Mode gamer sambil lupa waktu',
+        '🧃 Haus padahal botol di depan mata',
+        '📚 Niat belajar tapi malah buka TikTok'
+      ];
+
+      const random = moods[Math.floor(Math.random() * moods.length)];
+      document.getElementById('moodResult').innerHTML = random;
+    }
+
+    // Stars Generator
+    const starsContainer = document.getElementById('stars');
+
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+
+      star.style.top = Math.random() * window.innerHeight + 'px';
+      star.style.left = Math.random() * window.innerWidth + 'px';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+
+      starsContainer.appendChild(star);
+    }
+  </script>
+
+</body>
+</html>
+
