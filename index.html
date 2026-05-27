@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Rafi</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+
+    body {
+      overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #020617, #0f172a, #111827);
+      color: white;
+    }
+
+    /* GLASS EFFECT */
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    }
+
+    /* FLOATING */
+    .floating {
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    /* GLOW */
+    .glow {
+      box-shadow: 0 0 25px rgba(59,130,246,0.4);
+    }
+
+    /* TYPING */
+    .typing {
+      overflow: hidden;
+      border-right: .15em solid #60a5fa;
+      white-space: nowrap;
+      animation:
+        typing 4s steps(40,end),
+        blink .75s step-end infinite;
+      max-width: 100%;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink {
+      from,to { border-color: transparent }
+      50% { border-color: #60a5fa }
+    }
+
+    @media (max-width: 640px) {
+      .typing {
+        white-space: normal;
+        border-right: none;
+        animation: none;
+      }
+    }
+
+    /* STARS */
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle {
+      0%,100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    /* ORBS */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .25;
+      z-index: 0;
+    }
+
+    /* MUSIC PLAYER */
+    .music-player {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* CARD HOVER */
+    .card-hover {
+      transition: all .35s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 0 25px rgba(96,165,250,0.25);
+    }
+
+  </style>
+</head>
+
+<body class="min-h-screen relative">
+
+  <!-- BACKGROUND ORBS -->
+  <div class="orb bg-blue-500 w-72 h-72 top-0 left-0"></div>
+  <div class="orb bg-cyan-400 w-80 h-80 bottom-0 right-0"></div>
+
+  <!-- STARS -->
+  <div id="stars"></div>
+
+  <!-- HERO -->
+  <section class="min-h-screen flex items-center justify-center px-4 py-16 relative z-10">
+
+    <div class="glass rounded-[2rem] p-6 sm:p-8 md:p-10 w-full max-w-3xl text-center floating">
+
+      <div class="text-5xl md:text-6xl mb-5">
+        🎧
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-7xl font-black bg-gradient-to-r from-blue-400 to-cyan-200 text-transparent bg-clip-text mb-6 leading-tight">
+        FOR RAFI
+      </h1>
+
+      <p class="typing text-blue-200 text-sm sm:text-lg md:text-2xl mx-auto w-fit mb-8">
+        manusia gampang bete
+      </p>
+
+      <!-- MUSIC PLAYER -->
+      <div class="music-player rounded-2xl p-4 sm:p-5 mb-8">
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+
+          <button onclick="toggleMusic()"
+            class="bg-blue-500 hover:bg-blue-400 transition w-14 h-14 rounded-full text-2xl shrink-0">
+            ▶
+          </button>
+
+          <div class="text-center sm:text-left">
+
+            <h3 class="font-bold text-blue-200 text-lg">
+              Your Song Here
+            </h3>
+
+            <p class="text-sm text-gray-300">
+              our first song when we met
+            </p>
+
+          </div>
+
+        </div>
+
+        <audio id="bgMusic" loop>
+          <source src="lagu.mp3" type="audio/mpeg">
+        </audio>
+
+      </div>
+
+      <!-- BUTTON -->
+      <button onclick="showMessage()"
+        class="bg-gradient-to-r from-blue-500 to-cyan-500 hover:scale-105 transition-all duration-300 px-7 py-3 md:px-8 md:py-4 rounded-full text-base md:text-lg font-bold glow">
+
+        Click Me
+
+      </button>
+
+      <!-- SECRET -->
+      <div id="secret"
+        class="hidden mt-8 text-lg md:text-xl text-blue-100 animate-pulse">
+
+        halooo my just friend 🤝
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CARDS -->
+  <section class="py-16 px-4 relative z-10">
+
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-center gap-6">
+
+      <!-- CARD 1 -->
+      <div class="glass rounded-3xl p-8 w-full sm:w-[320px] text-center card-hover">
+
+        <div class="text-5xl mb-4">
+          🎧
+        </div>
+
+        <h2 class="text-2xl font-bold mb-3 text-blue-300">
+          Cool Vibes
+        </h2>
+
+        <p class="text-gray-300 leading-7">
+          calm outside, chaotic chat inside.
+        </p>
+
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="glass rounded-3xl p-8 w-full sm:w-[320px] text-center card-hover">
+
+        <div class="text-5xl mb-4">
+          🌌
+        </div>
+
+        <h2 class="text-2xl font-bold mb-3 text-blue-300">
+          Mysterious Energy
+        </h2>
+
+        <p class="text-gray-300 leading-7">
+          feels like midnight talks and random deep thoughts.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- RANDOM MOOD -->
+  <section class="py-20 px-4 relative z-10">
+
+    <div class="max-w-4xl mx-auto glass rounded-[2rem] p-6 sm:p-8 md:p-10 text-center">
+
+      <h2 class="text-3xl md:text-4xl font-black text-blue-300 mb-6">
+        Random Mood Detector
+      </h2>
+
+      <p class="text-gray-300 mb-8 text-sm sm:text-base">
+        press the button and let the universe decide his vibe today.
+      </p>
+
+      <button onclick="randomMood()"
+        class="bg-gradient-to-r from-blue-500 to-cyan-500 px-7 py-3 md:px-8 md:py-4 rounded-full font-bold hover:scale-105 transition duration-300 glow">
+
+        Detect Mood
+
+      </button>
+
+      <div id="moodResult"
+        class="mt-8 text-xl md:text-2xl font-bold text-cyan-200">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EXTRA SECTION -->
+  <section class="py-20 px-4 relative z-10">
+
+    <div class="max-w-5xl mx-auto glass rounded-[2rem] p-6 sm:p-8 md:p-10 text-center">
+
+      <h2 class="text-3xl md:text-4xl font-black text-cyan-200 mb-6">
+        why this website exists?
+      </h2>
+
+      <p class="text-gray-300 leading-8 text-base md:text-lg max-w-3xl mx-auto">
+        nothing deep, cuma web kecil buat orang yang
+        lumayan sering muncul di notif.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-8 text-gray-400 relative z-10 text-sm sm:text-base">
+    made specially for PIUSSS
+  </footer>
+
+  <script>
+
+    // SECRET MESSAGE
+    function showMessage() {
+
+      const secret =
+        document.getElementById('secret');
+
+      secret.classList.remove('hidden');
+
+    }
+
+    // RANDOM MOOD
+    function randomMood() {
+
+      const moods = [
+
+        '📱 lagi scroll reels',
+
+        '🍜 lagi pengen makan per acian pake nasi',
+
+        '😴 tidur mulu',
+
+        '📚 lagi belajar english di tiktok',
+
+      ];
+
+      const random =
+        moods[Math.floor(Math.random() * moods.length)];
+
+      document.getElementById('moodResult').innerHTML =
+        random;
+
+    }
+
+    // MUSIC
+    const music =
+      document.getElementById('bgMusic');
+
+    let playing = false;
+
+    function toggleMusic() {
+
+      if (!playing) {
+
+        music.play();
+
+        playing = true;
+
+      } else {
+
+        music.pause();
+
+        playing = false;
+
+      }
+
+    }
+
+    // STARS GENERATOR
+    const starsContainer =
+      document.getElementById('stars');
+
+    for (let i = 0; i < 140; i++) {
+
+      const star =
+        document.createElement('div');
+
+      star.classList.add('star');
+
+      star.style.top =
+        Math.random() * window.innerHeight + 'px';
+
+      star.style.left =
+        Math.random() * window.innerWidth + 'px';
+
+      star.style.animationDuration =
+        (Math.random() * 3 + 2) + 's';
+
+      starsContainer.appendChild(star);
+
+    }
+
+  </script>
+
+</body>
+</html>
